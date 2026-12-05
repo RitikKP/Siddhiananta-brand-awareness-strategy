@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhiananta Real Estate Group — Complete Brand Awareness & Marketing Strategy</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* =========================================
+           DESIGN SYSTEM & VARIABLES
+           ========================================= */
+        :root {
+            /* Colors extracted from the Siddhiananta Logo */
+            --brand-orange: #F28C28;
+            --brand-navy: #1C3352;
+            --brand-grey: #58595B;
+            
+            /* Supporting Palette */
+            --bg-light: #F8F9FA;
+            --bg-white: #FFFFFF;
+            --border-color: #E5E7EB;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+            
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        /* =========================================
+           RESET & BASE
+           ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--brand-navy);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul, ol { padding-left: 20px; margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        img { max-width: 100%; height: auto; border-radius: 8px; }
+
+        /* =========================================
+           LAYOUT & UTILITIES
+           ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-white);
+        }
+        .section:nth-child(even) { background: var(--bg-light); }
+        .section-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--brand-orange);
+            border-radius: 2px;
+        }
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        /* Cards & Icons */
+        .card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border-top: 4px solid var(--brand-navy);
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .card h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--brand-navy); display: flex; align-items: center; gap: 10px; }
+        .card h3 i { color: var(--brand-orange); font-size: 1.5rem; }
+        .card p { font-size: 0.95rem; color: var(--text-muted); }
+
+        /* Images */
+        .image-wrapper {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
+        }
+        .image-wrapper img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .image-wrapper:hover img { transform: scale(1.05); }
+        .image-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(28, 51, 82, 0.9), transparent);
+            padding: 20px;
+            color: white;
+        }
+        .image-overlay h4 { color: white; font-family: var(--font-body); margin: 0; font-size: 1.1rem; }
+        .image-overlay p { color: #d1d5db; margin: 0; font-size: 0.85rem; }
+
+        /* =========================================
+           NAVIGATION & HEADER
+           ========================================= */
+        .top-nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .top-nav.hidden { transform: translateY(-100%); }
+        
+        .nav-brand { display: flex; align-items: center; gap: 15px; }
+        /* Recreating the logo structure securely for the web */
+        .nav-logo { display: flex; flex-direction: column; line-height: 1; }
+        .logo-text-main {
+            font-family: 'Arial', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--brand-orange);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+        .logo-text-main .brand-blue { color: var(--brand-navy); }
+        .logo-text-main .brand-bars {
+            display: inline-flex;
+            gap: 2px;
+            margin: 0 4px;
+            align-items: flex-end;
+            height: 24px;
+        }
+        .logo-text-main .brand-bars div {
+            width: 4px;
+            background-color: var(--brand-orange);
+        }
+        .logo-text-main .brand-bars div:nth-child(1) { height: 12px; }
+        .logo-text-main .brand-bars div:nth-child(2) { height: 18px; background-color: var(--brand-navy); }
+        .logo-text-main .brand-bars div:nth-child(3) { height: 24px; background-color: var(--brand-orange); }
+        
+        .logo-text-sub {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            color: var(--brand-grey);
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-text-sub::before, .logo-text-sub::after {
+            content: ''; flex-grow: 1; height: 1px; background: var(--brand-orange);
+        }
+        .logo-tagline {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.65rem;
+            color: var(--brand-orange);
+            margin-top: 4px;
+        }
+        .logo-rera {
+            font-size: 0.55rem;
+            color: var(--brand-grey);
+            margin-top: 2px;
+            font-weight: bold;
+        }
+
+        .nav-controls { display: flex; gap: 10px; }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary { background-color: var(--brand-orange); color: white; }
+        .btn-primary:hover { background-color: #d97b1f; }
+        .btn-outline { background: transparent; border: 2px solid var(--brand-navy); color: var(--brand-navy); }
+        .btn-outline:hover { background: var(--brand-navy); color: white; }
+
+        /* Sidebar Toggle */
+        .sidebar-toggle {
+            position: fixed; bottom: 20px; left: 20px;
+            background: var(--brand-navy); color: white;
+            border: none; width: 60px; height: 60px;
+            border-radius: 50%; cursor: pointer; z-index: 1002;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: var(--shadow-lg); font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        .sidebar-toggle:hover { background: var(--brand-orange); transform: scale(1.05); }
+
+        /* Sidebar TOC */
+        .sidebar {
+            position: fixed; top: 0; left: -320px; width: 320px; height: 100vh;
+            background: var(--brand-navy); color: white; z-index: 1001;
+            transition: left 0.3s ease; overflow-y: auto; padding: 30px 20px;
+        }
+        .sidebar.open { left: 0; box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
+        .sidebar h3 { color: var(--brand-orange); margin-bottom: 20px; font-family: var(--font-body); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar li { margin-bottom: 8px; }
+        .sidebar a {
+            color: #d1d5db; font-size: 0.95rem; display: block; padding: 10px 15px;
+            border-radius: 6px; transition: var(--transition);
+        }
+        .sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.1); color: var(--brand-orange); padding-left: 20px; }
+
+        /* Presentation Mode */
+        body.presentation-mode .top-nav,
+        body.presentation-mode .sidebar,
+        body.presentation-mode .sidebar-toggle,
+        body.presentation-mode .back-to-top { display: none !important; }
+        body.presentation-mode .main-content { margin-top: 0; padding-top: 20px; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(28, 51, 82, 0.85), rgba(28, 51, 82, 0.95)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') center/cover;
+            color: white; padding: 180px 0 120px; text-align: center; position: relative;
+        }
+        .hero h1 { font-size: 4rem; color: white; margin-bottom: 20px; text-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.25rem; color: #e5e7eb; max-width: 800px; margin: 0 auto 30px; }
+        .hero .brand-statement {
+            display: inline-block; background: var(--brand-orange); color: white;
+            padding: 8px 20px; font-size: 0.9rem; letter-spacing: 2px;
+            text-transform: uppercase; margin-bottom: 30px; border-radius: 4px; font-weight: 600;
+        }
+
+        /* Funnel Diagram */
+        .funnel-step {
+            background: var(--bg-white); padding: 15px 20px; border-radius: 8px;
+            text-align: center; box-shadow: var(--shadow-sm); position: relative;
+            border-left: 5px solid var(--brand-orange); margin-bottom: 30px; font-weight: 600; color: var(--brand-navy);
+        }
+        .funnel-step::after {
+            content: '\f0d7'; font-family: 'FontAwesome'; position: absolute;
+            bottom: -25px; left: 50%; transform: translateX(-50%);
+            font-size: 1.5rem; color: var(--brand-orange);
+        }
+        .funnel-step:last-child::after { display: none; }
+
+        /* Platform Icons */
+        .platform-icon {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: var(--bg-light); padding: 20px; border-radius: 12px; text-align: center;
+            transition: var(--transition); border: 1px solid var(--border-color);
+        }
+        .platform-icon:hover { background: var(--brand-navy); color: white; transform: translateY(-5px); }
+        .platform-icon i { font-size: 2.5rem; margin-bottom: 10px; color: var(--brand-orange); transition: var(--transition); }
+        .platform-icon:hover i { color: white; }
+        .platform-icon span { font-weight: 600; font-size: 0.9rem; }
+
+        /* Tables & Charts */
+        .chart-container { position: relative; height: 350px; width: 100%; background: var(--bg-white); padding: 20px; border-radius: 12px; box-shadow: var(--shadow-sm); margin: 30px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background: var(--bg-white); box-shadow: var(--shadow-sm); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { background-color: var(--brand-navy); color: white; font-weight: 600; }
+        tr:hover { background-color: var(--bg-light); }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed; bottom: 20px; right: 20px; background: var(--brand-orange);
+            color: white; width: 50px; height: 50px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; font-size: 1.2rem;
+            cursor: pointer; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden;
+            transition: var(--transition); z-index: 999; border: none;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+
+        /* =========================================
+           PRINT STYLES
+           ========================================= */
+        @media print {
+            .top-nav, .sidebar, .sidebar-toggle, .back-to-top, .nav-controls, .btn { display: none !important; }
+            body { background: white; color: black; }
+            .section { page-break-inside: avoid; padding: 20px 0; border-bottom: 1px solid #ccc; }
+            .hero { background: white; color: black; padding: 20px 0; }
+            .hero h1 { color: black; text-shadow: none; }
+            .card, table, .chart-container { box-shadow: none; border: 1px solid #ccc; }
+            h2, h3 { page-break-after: avoid; }
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 992px) {
+            .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+            .hero h1 { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .nav-controls .btn span { display: none; } /* Hide text on mobile buttons */
+            .nav-controls .btn { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="top-nav" id="topNav">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <div class="logo-text-main">
+                    SIDDH<span class="brand-blue">I</span>
+                    <div class="brand-bars">
+                        <div></div><div></div><div></div>
+                    </div>
+                    <span class="brand-blue">ANANTA</span>
+                </div>
+                <div class="logo-text-sub">GROUP</div>
+                <div class="logo-tagline">सपने आपके शुरुआत हमारी</div>
+                <div class="logo-rera">Rera No. - RAJ/A/2025/13871</div>
+            </div>
+        </div>
+        <div class="nav-controls">
+            <button class="btn btn-outline" onclick="togglePresentationMode()"><i class="fas fa-tv"></i> <span>Presentation Mode</span></button>
+            <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> <span>Print / PDF</span></button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Toggle -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+
+    <!-- Sidebar (Table of Contents) -->
+    <aside class="sidebar" id="sidebar">
+        <h3><i class="fas fa-list-ul"></i> Strategy Outline</h3>
+        <ul>
+            <li><a href="#part1" onclick="closeSidebar()">1. Brand & Business Foundation</a></li>
+            <li><a href="#part2" onclick="closeSidebar()">2. Market & Customer Research</a></li>
+            <li><a href="#part3" onclick="closeSidebar()">3. Digital Marketing Strategy</a></li>
+            <li><a href="#part4" onclick="closeSidebar()">4. Traditional Marketing</a></li>
+            <li><a href="#part5" onclick="closeSidebar()">5. Digital vs Traditional</a></li>
+            <li><a href="#part6" onclick="closeSidebar()">6. Lead Generation</a></li>
+            <li><a href="#part7" onclick="closeSidebar()">7. Budget & Resources</a></li>
+            <li><a href="#part8" onclick="closeSidebar()">8. 90-Day Roadmap</a></li>
+            <li><a href="#part9" onclick="closeSidebar()">9. Performance Measurement</a></li>
+            <li><a href="#part10" onclick="closeSidebar()">10. Risk & Compliance</a></li>
+            <li><a href="#part11" onclick="closeSidebar()">11. Final Recommendation</a></li>
+        </ul>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+        
+        <!-- HERO SECTION -->
+        <header class="hero">
+            <div class="container">
+                <div class="brand-statement">Strategic Blueprint 2025</div>
+                <h1>Siddhiananta Real Estate Group</h1>
+                <p>Complete Brand Awareness & Marketing Strategy</p>
+                <p style="font-size: 1rem; color: var(--brand-orange); font-weight: 600; letter-spacing: 1px;">
+                    <i class="fas fa-user-tie"></i> Prepared for Founders & Management Team
+                </p>
+            </div>
+        </header>
+
+        <!-- ==================== PART 1: BRAND FOUNDATION ==================== -->
+        <section class="section" id="part1">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 1 — Brand & Business Foundation</h2>
+                    <p>Establishing the core identity, purpose, and positioning of Siddhiananta.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop" alt="Real Estate Handshake">
+                            <div class="image-overlay">
+                                <h4>Building Trust</h4>
+                                <p>Transparency is the foundation of real estate sales.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3><i class="fas fa-bullseye"></i> 1. Why Brand Awareness?</h3>
+                            <p>Brand awareness is the degree to which target customers recognize your company. In real estate, where trust is paramount, awareness bridges the gap between a cold prospect and a warm enquiry. People buy land from those they trust.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card" style="margin-bottom: 20px;">
+                            <h3><i class="fas fa-filter"></i> 2. The Awareness Journey</h3>
+                            <div style="margin-top: 20px;">
+                                <div class="funnel-step"><i class="fas fa-eye"></i> Brand Awareness</div>
+                                <div class="funnel-step"><i class="fas fa-check-circle"></i> Brand Recognition</div>
+                                <div class="funnel-step"><i class="fas fa-handshake"></i> Brand Trust</div>
+                                <div class="funnel-step"><i class="fas fa-search"></i> Customer Interest</div>
+                                <div class="funnel-step" style="background: var(--brand-navy); color: white; border-left-color: var(--brand-orange);">
+                                    <i class="fas fa-file-signature"></i> Enquiry → Site Visit → Booking
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top: 40px;">
+                    <div class="card">
+                        <h3><i class="fas fa-layer-group"></i> 3. Business Categories</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 15px;"><i class="fas fa-home" style="color: var(--brand-orange); width: 25px;"></i> <strong>Residential Plots:</strong> Families & first-time buyers.</li>
+                            <li style="margin-bottom: 15px;"><i class="fas fa-tree" style="color: var(--brand-orange); width: 25px;"></i> <strong>Farmhouse Land:</strong> Lifestyle & weekend retreats.</li>
+                            <li style="margin-bottom: 15px;"><i class="fas fa-industry" style="color: var(--brand-orange); width: 25px;"></i> <strong>Industrial Land:</strong> Entrepreneurs & manufacturers.</li>
+                            <li style="margin-bottom: 15px;"><i class="fas fa-tractor" style="color: var(--brand-orange); width: 25px;"></i> <strong>Agricultural Land:</strong> Eligible farmers & agri-businesses.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-star"></i> 4. Brand Positioning</h3>
+                        <p style="background: var(--bg-light); padding: 15px; border-left: 4px solid var(--brand-navy); font-style: italic; margin-bottom: 15px;">
+                            "Helping people explore informed land opportunities through transparent communication and customer-focused property assistance."
+                        </p>
+                        <p><strong>Proposed Taglines:</strong></p>
+                        <ul>
+                            <li>Land Today. Opportunities for Tomorrow.</li>
+                            <li>Your Land. Your Vision. Your Future.</li>
+                            <li>Building Trust Through Better Land Opportunities.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 2: MARKET RESEARCH ==================== -->
+        <section class="section" id="part2">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 2 — Market & Customer Research</h2>
+                    <p>Understanding who we are selling to and what they care about.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fas fa-users"></i> Target Audience Profiles</h3>
+                        <ul>
+                            <li><strong>First-time Buyers:</strong> Seek clear titles, budget options, and home loan guidance.</li>
+                            <li><strong>Families:</strong> Focus on location, amenities, schools, and community.</li>
+                            <li><strong>Investors:</strong> Look for ROI, appreciation potential, and clear exit strategies.</li>
+                            <li><strong>Industrialists:</strong> Need zoning compliance, power supply, and logistics access.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?q=80&w=1000&auto=format&fit=crop" alt="Business meeting">
+                            <div class="image-overlay">
+                                <h4>Understanding the Buyer</h4>
+                                <p>Every buyer has a unique motivation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 30px;">
+                    <h3><i class="fas fa-chess-board"></i> Competitor SWOT Framework</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Strengths</th>
+                                <th>Weaknesses</th>
+                                <th>Opportunities</th>
+                                <th>Threats</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Established brand trust, RERA compliance.</td>
+                                <td>Low digital footprint, limited content.</td>
+                                <td>Growing demand for plotted development in Tier-2 cities.</td>
+                                <td>Aggressive pricing by local unorganized players.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 3: DIGITAL STRATEGY ==================== -->
+        <section class="section" id="part3">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 3 — Digital Marketing Strategy</h2>
+                    <p>Building a strong online presence to generate measurable enquiries.</p>
+                </div>
+
+                <div class="grid-4" style="margin-bottom: 40px;">
+                    <div class="platform-icon">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Visual storytelling & Reels</p>
+                    </div>
+                    <div class="platform-icon">
+                        <i class="fab fa-facebook"></i>
+                        <span>Facebook</span>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Local reach & Lead Ads</p>
+                    </div>
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                        <span>YouTube</span>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Long-form education</p>
+                    </div>
+                    <div class="platform-icon">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">B2B Industrial land</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fas fa-globe"></i> Website & SEO</h3>
+                        <p>A professional website is your digital storefront. Focus on local SEO (e.g., "Residential plots in [Location]"), fast loading speeds, mobile responsiveness, and clear calls to action.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fab fa-whatsapp"></i> WhatsApp Business</h3>
+                        <p>Use WhatsApp for enquiry communication, site visit coordination, and sharing property catalogues. Ensure all communication is permission-based to avoid spam.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 4: TRADITIONAL STRATEGY ==================== -->
+        <section class="section" id="part4">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 4 — Traditional Marketing Strategy</h2>
+                    <p>Leveraging offline channels for physical visibility and local trust.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1541883064773-58b2d47d50bf?q=80&w=1000&auto=format&fit=crop" alt="Billboard">
+                            <div class="image-overlay">
+                                <h4>Outdoor Advertising</h4>
+                                <p>Hoardings, site signage, and direction boards.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-newspaper"></i> Print & Field Marketing</h3>
+                        <ul>
+                            <li><strong>Newspapers:</strong> Local supplements for regional reach.</li>
+                            <li><strong>Brochures & Flyers:</strong> High-quality print materials for site visits and direct mailers.</li>
+                            <li><strong>Local Activation:</strong> Property awareness camps, society outreach, and roadshows.</li>
+                            <li><strong>Referrals:</strong> Transparent referral programs for existing customers and local businesses.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 5: DIGITAL VS TRADITIONAL ==================== -->
+        <section class="section" id="part5">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 5 — Digital vs Traditional</h2>
+                    <p>Understanding the strengths and limitations of both approaches.</p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th><i class="fas fa-laptop"></i> Digital Marketing</th>
+                            <th><i class="fas fa-map-marker-alt"></i> Traditional Marketing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Audience Reach</strong></td>
+                            <td>Broad & targeted (demographics, interests).</td>
+                            <td>Local & broad (geographic).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Measurability</strong></td>
+                            <td>Highly measurable (clicks, leads, ROI).</td>
+                            <td>Harder to attribute directly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost Structure</strong></td>
+                            <td>Flexible, scalable budgets.</td>
+                            <td>High upfront costs (printing, hoardings).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trust Building</strong></td>
+                            <td>Builds over time via content and reviews.</td>
+                            <td>Instant physical credibility (billboards, offices).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== PART 6: LEAD GENERATION ==================== -->
+        <section class="section" id="part6">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 6 — Lead Generation & CRM</h2>
+                    <p>Capturing enquiries and tracking them to conversion.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fas fa-magnet"></i> Lead Generation Channels</h3>
+                        <ul>
+                            <li>Website enquiry forms & WhatsApp.</li>
+                            <li>Google Ads & Meta Lead Ads.</li>
+                            <li>QR codes on offline materials.</li>
+                            <li>Property exhibitions & local networking.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-tasks"></i> Lead Management (CRM)</h3>
+                        <p>Every lead must be tracked: Name, Phone, Source, Category, Budget, Timeline, Status (New → Contacted → Qualified → Site Visit → Booked → Lost).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 7: BUDGET & RESOURCES ==================== -->
+        <section class="section" id="part7">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 7 — Budget & Resource Planning</h2>
+                    <p>Allocating resources effectively for maximum impact.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fas fa-wallet"></i> Illustrative Monthly Budget (₹25,000)</h3>
+                        <table>
+                            <thead>
+                                <tr><th>Category</th><th>Amount (₹)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Meta Advertising</td><td>8,000</td></tr>
+                                <tr><td>Google Advertising</td><td>6,000</td></tr>
+                                <tr><td>Content Creation</td><td>4,000</td></tr>
+                                <tr><td>Photography/Video</td><td>3,000</td></tr>
+                                <tr><td>Printing & Local Activity</td><td>3,000</td></tr>
+                                <tr><td>Contingency</td><td>1,000</td></tr>
+                                <tr><td><strong>Total</strong></td><td><strong>25,000</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-users-cog"></i> Team Responsibilities</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;"><i class="fas fa-user-tie" style="color: var(--brand-orange); width: 25px;"></i> <strong>Marketing Manager:</strong> Strategy, budget, vendor coordination.</li>
+                            <li style="margin-bottom: 12px;"><i class="fas fa-paint-brush" style="color: var(--brand-orange); width: 25px;"></i> <strong>Content Creator:</strong> Social media, brochures, video editing.</li>
+                            <li style="margin-bottom: 12px;"><i class="fas fa-chart-line" style="color: var(--brand-orange); width: 25px;"></i> <strong>Digital Executive:</strong> Ads, SEO, analytics.</li>
+                            <li style="margin-bottom: 12px;"><i class="fas fa-handshake" style="color: var(--brand-orange); width: 25px;"></i> <strong>Sales Team:</strong> Lead follow-up, site visits, conversion.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 8: EXECUTION ROADMAP ==================== -->
+        <section class="section" id="part8">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 8 — 90-Day Execution Roadmap</h2>
+                    <p>A phased approach to building momentum.</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card" style="border-top-color: var(--brand-orange);">
+                        <h3><i class="fas fa-seedling"></i> Days 1–30: Foundation</h3>
+                        <p>Finalize brand identity, set up social media pages, launch website, prepare initial content batch, and begin local networking.</p>
+                    </div>
+                    <div class="card" style="border-top-color: var(--brand-navy);">
+                        <h3><i class="fas fa-bullhorn"></i> Days 31–60: Awareness</h3>
+                        <p>Consistent social publishing, video marketing, local SEO, initial paid campaigns (Google/Meta), and brochure distribution.</p>
+                    </div>
+                    <div class="card" style="border-top-color: var(--brand-orange);">
+                        <h3><i class="fas fa-chart-line"></i> Days 61–90: Optimization</h3>
+                        <p>Analyze best-performing channels, refine ad targeting, improve lead quality, and optimize budget allocation based on data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 9: PERFORMANCE ==================== -->
+        <section class="section" id="part9">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 9 — Performance Measurement</h2>
+                    <p>Tracking KPIs that matter for business growth.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fas fa-calculator"></i> Key KPIs</h3>
+                        <ul>
+                            <li><strong>Cost per Lead:</strong> Total Spend ÷ Leads.</li>
+                            <li><strong>Lead-to-Site-Visit:</strong> Site Visits ÷ Leads × 100.</li>
+                            <li><strong>Site-Visit-to-Booking:</strong> Bookings ÷ Site Visits × 100.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-chart-pie"></i> Why it matters</h3>
+                        <p>Impressions and followers alone do not prove business success. We must track how many actual site visits and bookings are generated from our marketing spend.</p>
+                    </div>
+                </div>
+
+                <!-- Chart.js Chart -->
+                <div class="chart-container">
+                    <canvas id="kpiChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 10: RISK & COMPLIANCE ==================== -->
+        <section class="section" id="part10">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Part 10 — Risk & Compliance</h2>
+                    <p>Ensuring ethical and legal marketing practices.</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card" style="border-top-color: #dc2626;">
+                        <h3><i class="fas fa-shield-alt" style="color: #dc2626;"></i> Real Estate Compliance</h3>
+                        <ul>
+                            <li>Ensure RERA registration numbers are displayed on all ads.</li>
+                            <li>Never guarantee returns or appreciation.</li>
+                            <li>Use genuine photographs and accurate pricing.</li>
+                            <li>Obtain consent for testimonials and marketing messages.</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-top-color: #dc2626;">
+                        <h3><i class="fas fa-exclamation-triangle" style="color: #dc2626;"></i> Common Mistakes</h3>
+                        <ul>
+                            <li>Posting without a content plan.</li>
+                            <li>Focusing only on followers, not leads.</li>
+                            <li>Ignoring sales follow-up speed.</li>
+                            <li>Making exaggerated claims.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 11: FINAL RECOMMENDATION ==================== -->
+        <section class="section" id="part11" style="background: var(--brand-navy); color: white; text-align: center;">
+            <div class="container">
+                <h2 style="color: white; font-size: 2.5rem; margin-bottom: 20px;">Part 11 — Final Recommendation</h2>
+                <p style="font-size: 1.2rem; color: #d1d5db; max-width: 800px; margin: 0 auto 40px;">
+                    Start with a strong brand foundation, build a professional digital presence, complement it with local traditional marketing, and track every lead diligently.
+                </p>
+                
+                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 40px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 8px; border-left: 4px solid var(--brand-orange); font-weight: 600;">Brand Foundation</div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 8px; border-left: 4px solid var(--brand-orange); font-weight: 600;">Market Research</div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 8px; border-left: 4px solid var(--brand-orange); font-weight: 600;">Digital Presence</div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 8px; border-left: 4px solid var(--brand-orange); font-weight: 600;">Traditional Visibility</div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 8px; border-left: 4px solid var(--brand-orange); font-weight: 600;">Lead Gen & Sales</div>
+                </div>
+
+                <h3 style="color: var(--brand-orange); font-size: 2rem; font-family: var(--font-body); letter-spacing: 2px; margin-top: 40px;">
+                    "Build recognition. Earn trust. Create opportunities."
+                </h3>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+        }
+
+        // Presentation Mode
+        function togglePresentationMode() {
+            document.body.classList.toggle('presentation-mode');
+        }
+
+        // Back to Top Visibility & Nav Hiding
+        window.addEventListener('scroll', () => {
+            const backToTop = document.getElementById('backToTop');
+            const topNav = document.getElementById('topNav');
+            
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+            
+            if (window.scrollY > 100) {
+                topNav.classList.add('hidden');
+            } else {
+                topNav.classList.remove('hidden');
+            }
+        });
+
+        // Chart.js Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('kpiChart').getContext('2d');
+            
+            // Set global font defaults
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#6B7280';
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Total Reach', 'Website Visits', 'Enquiries', 'Qualified Leads', 'Site Visits', 'Bookings'],
+                    datasets: [{
+                        label: 'Sample Monthly Performance (Illustrative)',
+                        data: [45000, 1200, 85, 40, 22, 4],
+                        backgroundColor: [
+                            '#1C3352', // Navy
+                            '#F28C28', // Orange
+                            '#58595B', // Grey
+                            '#1C3352',
+                            '#F28C28',
+                            '#58595B'
+                        ],
+                        borderRadius: 6,
+                        barPercentage: 0.7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Sample Marketing Funnel Metrics (Illustrative Data)',
+                            font: { size: 16, weight: 'bold', family: "'Playfair Display', serif" },
+                            color: '#1C3352',
+                            padding: { bottom: 20 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1C3352',
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 14 },
+                            padding: 10,
+                            cornerRadius: 6
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            type: 'logarithmic', // Log scale due to large variance
+                            grid: { color: '#E5E7EB' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
